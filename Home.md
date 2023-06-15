@@ -1,9 +1,9 @@
 TODO: put like a paragraph here explaining stuff
 
-| File format     | Description           |
-| --------------- | :-------------------- |
-| [MAR, MCM](MAR) | An archive format     |
-| [MM3](MM3)      | Some kind of 3D model |
+| File format     | Description                    |
+| --------------- | :----------------------------- |
+| [MAR, MCM](MAR) | A simple archive format        |
+| [MM3](MM3)      | Index files used for 3D models |
 
 To do:
 - 3BA
