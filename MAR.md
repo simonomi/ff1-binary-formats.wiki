@@ -24,8 +24,12 @@ TODO: stuff about mar
                 │             ╰╴Decompressed file size
                 ╰╴MCM file offset (from MAR+0)
 ```
+
 # MCM
-TOD: stuff about mcm
+TODO: stuff about mcm
 ```
 format here
 ```
+
+# Resources
+https://github.com/jianmingyong/Fossil-Fighters-Tool/wiki/Game-Archive-Header
