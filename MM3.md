@@ -1,6 +1,6 @@
 TODO:
 - stuff about MM3, talk about indexes, table files—MAR archives in the same directory, theory why there's 3 identical file names
-- add a where-this-example-is-from field
+- add a where-this-example-is-from field, plus some also-found-ins
 - add a thoughts, theories, next steps section
 ```
                0x00          0x04          0x08          0x0C
