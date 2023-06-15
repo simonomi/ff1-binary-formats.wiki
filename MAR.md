@@ -28,6 +28,8 @@ Source: `model/battle/arc`
 Source: `model/battle/arc`
 
 # MCM
+MCM files are only found inside MAR archives, and they control the actual compression of files.
+
 When creating an MCM file, the input is split into (usually 8kB) chunks, then compressed 0-2 times.
 | Code   | Compression type |
 | -----: | ---------------- |
@@ -50,13 +52,13 @@ When creating an MCM file, the input is split into (usually 8kB) chunks, then co
                               ╰╴Decompressed size in bytes
 
                0x10   0x11   0x12    0x14
-╭───────────────┼──────┼──────┼───────┼──────────────────┬─────────────┬─────────────╮
-│ Raw           │ 02   │ 00   │ 00 00 │                  │ 78 02 00 00 │             │
-├───────────────┼──────┼──────┼───────┤                  ├─────────────┤             │
-│ Little-endian │ 02   │ 00   │ 0000  │ Chunk offsets... │ 00000278    │ MCM data... │
-├───────────────┼──────┼──────┼───────┤                  ├─────────────┤             │
-│ Formatted     │ LZSS │ None │ 0     │                  │ 632         │             │
-╰───────────────┼──────┼──────┼───────┴──────────────────┼─────────────┴─────────────╯
+╭───────────────┼──────┼──────┼───────┼──────────────────┬─────────────┬───────────╮
+│ Raw           │ 02   │ 00   │ 00 00 │                  │ 78 02 00 00 │           │
+├───────────────┼──────┼──────┼───────┤                  ├─────────────┤           │
+│ Little-endian │ 02   │ 00   │ 0000  │ Chunk offsets... │ 00000278    │ Chunks... │
+├───────────────┼──────┼──────┼───────┤                  ├─────────────┤           │
+│ Formatted     │ LZSS │ None │ 0     │                  │ 632         │           │
+╰───────────────┼──────┼──────┼───────┴──────────────────┼─────────────┴───────────╯
                 │      │      ╰╴Padding                  ╰╴End of file offset (from MCM+0)
                 │      ╰╴Compression type 2
                 ╰╴Compression type 1
