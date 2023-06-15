@@ -1,7 +1,8 @@
-TODO:
-- stuff about MM3, talk about indexes, table files—MAR archives in the same directory, theory why there's 3 identical file names
-- add a where-this-example-is-from field, plus some also-found-ins
-- add a thoughts, theories, next steps section
+MM3 files are indexes that point to components of a 3D model within a larger table. This is done to allow reuse of identical model parts, and for many purposes, allows MM3 files to be treated as 3D model files themselves.
+
+Index 1, 2, and 3 each point to an index within a table (aka a specific file in a [MAR](MAR) archive).
+
+Table file 1, 2, and 3 each point to a [MAR](MAR) archive in the same directory. All known MM3 files have the same value for all three tables, which is typically named `arc`.
 ```
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼─────────────╮
@@ -36,3 +37,14 @@ TODO:
                 │             ╰╴Table file 3
                 ╰╴Table file 2
 ```
+Data from `model/fieldchar/cha01a_01`
+
+# Additional notes
+An example of MM3 files reusing indexes is in the models for Hunter (`model/fieldchar/cha01*`). For instance, T-Rex and Maiasaura Hunter's idle animations share the same Index 1 and 2, but differ for Index 3.
+
+While `model/fieldchar/` and `model/fieldmap/` each only have one table named `arc`, `model/battle/` additionally has `arcdin` and `arcscenecsv`. These two extra tables don't have corresponding MM3 index files, but are instead filled with 3CL files.
+
+As of yet, we do not precisely know what the role of each Index is. Index 3 appears to facilitate color change between Hunter's model variations, but anything more remains to be explored.
+
+# Found in
+`model/*`
