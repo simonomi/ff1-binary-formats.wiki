@@ -22,13 +22,19 @@ Source: `model/battle/arc`
 ├───────────────┼─────────────┼─────────────┤
 │ Formatted     │ 3,168       │ 1,748       │
 ╰───────────────┼─────────────┼─────────────╯
-                │             ╰╴Decompressed file size (bytes)
+                │             ╰╴Decompressed size in bytes
                 ╰╴MCM file offset (from MAR+0)
 ```
 Source: `model/battle/arc`
 
 # MCM
-TODO: stuff about mcm
+When creating an MCM file, the input is split into (usually 8kB) chunks, then compressed 0-2 times.
+| Code   | Compression type |
+| -----: | ---------------- |
+| `0x00` | None             |
+| `0x01` | RLE              |
+| `0x02` | LZSS             |
+| `0x03` | Huffman          |
 ```
 
                0x00          0x04          0x08          0x0C
@@ -40,19 +46,19 @@ TODO: stuff about mcm
 │ Formatted     │ "MCM"       │ 1,748       │ 8,192       │ 1           │
 ╰───────────────┼─────────────┼─────────────┼─────────────┼─────────────╯
                 ╰╴File format │             │             ╰╴Number of chunks
-                              │             ╰╴Max size per chunk in bytes, usually 8kb
+                              │             ╰╴Max size per chunk in bytes, usually 8kB
                               ╰╴Decompressed size in bytes
 
-               0x10 0x11 0x12    0x14
-╭───────────────┼────┼────┼───────┼──────────────────┬─────────────┬─────────────╮
-│ Raw           │ 02 │ 00 │ 00 00 │                  │ 78 02 00 00 │             │
-├───────────────┼────┼────┼───────┤                  ├─────────────┤             │
-│ Little-endian │ 02 │ 00 │ 0000  │ Chunk offsets... │ 00000278    │ MCM data... │
-├───────────────┼────┼────┼───────┤                  ├─────────────┤             │
-│ Formatted     │ 2  │ 0  │ 0     │                  │ 1           │             │
-╰───────────────┼────┼────┼───────┴──────────────────┼─────────────┴─────────────╯
-                │    │    ╰╴Padding                  ╰╴End of file offset (from MCM+0)
-                │    ╰╴Compression type 2
+               0x10   0x11   0x12    0x14
+╭───────────────┼──────┼──────┼───────┼──────────────────┬─────────────┬─────────────╮
+│ Raw           │ 02   │ 00   │ 00 00 │                  │ 78 02 00 00 │             │
+├───────────────┼──────┼──────┼───────┤                  ├─────────────┤             │
+│ Little-endian │ 02   │ 00   │ 0000  │ Chunk offsets... │ 00000278    │ MCM data... │
+├───────────────┼──────┼──────┼───────┤                  ├─────────────┤             │
+│ Formatted     │ LZSS │ None │ 0     │                  │ 632         │             │
+╰───────────────┼──────┼──────┼───────┴──────────────────┼─────────────┴─────────────╯
+                │      │      ╰╴Padding                  ╰╴End of file offset (from MCM+0)
+                │      ╰╴Compression type 2
                 ╰╴Compression type 1
 ```
 Source: `model/battle/arc`
