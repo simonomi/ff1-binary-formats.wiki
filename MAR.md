@@ -38,7 +38,6 @@ When creating an MCM file, the input is split into (usually 8kB) chunks, then co
 | `0x02` | LZSS             |
 | `0x03` | Huffman          |
 ```
-
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼─────────────╮
 │ Raw           │ 4D 43 4D 00 │ D4 06 00 00 │ 00 20 00 00 │ 01 00 00 00 │
@@ -78,6 +77,9 @@ Source: `model/battle/arc`
                 ╰╴Offset to chunk (from MCM+0)
 ```
 Source: `model/battle/arc`
+
+# Additional notes
+Most MAR archives only contain one MCM file. A common pattern is to have one 'table' MAR archive, with a large number of MCM files, and many `index` MAR archives with one MCM file each (see [MM3](MM3)).
 
 # Found
 Basically everywhere.
