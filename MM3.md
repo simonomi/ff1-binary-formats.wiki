@@ -46,5 +46,5 @@ While `model/fieldchar/` and `model/fieldmap/` each only have one table named `a
 
 As of yet, we do not precisely know what the role of each Index is. Index 3 appears to facilitate color change between Hunter's model variations, but anything more remains to be explored.
 
-# Found in
+# Found
 `model/*`
