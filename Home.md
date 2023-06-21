@@ -25,7 +25,6 @@ To do:
 - DCL
 - DEP
 - DEX
-- DMG
 - DMS
 - DMSK
 - DNC
