@@ -1,4 +1,4 @@
-DMG files are used to store dialog. They are very similar to [DTX files](DTX), but with 8 extra bytes of information at the beginning of each string.
+DMG files are used to store dialogue. They are very similar to [DTX files](DTX), but with 8 extra bytes of information at the beginning of each string.
 ```
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼────────────┬────────────╮
