@@ -79,7 +79,7 @@ Source: `model/battle/arc`
 Source: `model/battle/arc`
 
 # Additional notes
-Most MAR archives only contain one MCM file. A common pattern is to have one 'table' MAR archive, with a large number of MCM files, and many `index` MAR archives with one MCM file each (see [MM3](MM3)).
+Most MAR archives only contain one MCM file. A common pattern is to have one 'table' MAR archive, with a large number of MCM files, and many `index` MAR archives with one MCM file each (see [index files](index-files)).
 
 # Found
 Basically everywhere.
