@@ -1,4 +1,4 @@
-MM3 files are [index files](index-files) that represent 3D models.
+MM3 files are [index files](index-files) that represent 3D models. More accurately, each MM3 file represents a 3D model and an animation.
 ```
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼─────────────╮
