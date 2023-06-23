@@ -1,4 +1,4 @@
-MPM files are [Index files](Index-files) that represent images.
+MPM files are [index files](Index-files) that represent images.
 | Index | Table type    |
 | :---: | ------------- |
 |   1   | Color palette |
