@@ -1,4 +1,4 @@
-MPM files are [Index files](Index files) that represent images.
+MPM files are [Index files](Index-files) that represent images.
 | Index | Table type    |
 | :---: | ------------- |
 |   1   | Color palette |
@@ -51,7 +51,7 @@ MPM files are [Index files](Index files) that represent images.
 Source: `image/10map01`
 
 # Additional notes
-Some MPM files don't have a BG map. For these, `index 3` and `table file name 3 offset` are set to 0, and no 3rd table file name is provided. (see `image/all_map`)
+Some MPM files don't have a BG map. For these, `index 3` and `table file name 3 offset` are set to 0 and no 3rd table file name is provided. (see `image/all_map`)
 
 # Found
 `image/*`
