@@ -9,6 +9,8 @@ Specifically, each index contains an index number and an *offset* to a table fil
 ### Aditional notes
 Usually, each index file uses the same table file for all indexes.
 
+An example of MM3 files reusing indexes is in the models for Hunter (`model/fieldchar/cha01*`). For instance, T-Rex and Maiasaura Hunter's idle animations share the same Index 1 and 2, but differ for Index 3.
+
 ### Examples
 - [MM3](MM3)
 - [MPM](MPM)
