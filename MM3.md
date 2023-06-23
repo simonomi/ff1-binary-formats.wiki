@@ -2,7 +2,7 @@ MM3 files are indexes that point to components of a 3D model within a larger tab
 
 Index 1, 2, and 3 each point to an index within a table (aka a specific file in a [MAR](MAR) archive).
 
-Table file names 1, 2, and 3 are UTF-8 strings that each point to a [MAR](MAR) archive in the same directory. All known MM3 files have the same value for all three tables, which is typically named `arc`.
+Table file names 1, 2, and 3 are null-terminated UTF-8 strings that each point to a [MAR](MAR) archive in the same directory. All known MM3 files have the same value for all three tables, which is typically named `arc`.
 ```
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼─────────────╮
