@@ -29,3 +29,6 @@ As of yet, we do not precisely know what the role of each Index is. Index 3 appe
 
 # Found
 `model/*`
+
+# Resources
+https://mgba-emu.github.io/gbatek/#ds3dvideo
