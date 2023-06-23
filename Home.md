@@ -38,3 +38,10 @@ This is a catalog of the proprietary binary file formats used in the Fossil Figh
 - MMS
 - RLS
 - SHP
+
+# Related resources
+https://github.com/jianmingyong/Fossil-Fighters-Tool/wiki
+
+https://github.com/opiter09/Fossil-Fighters-Documentation
+
+https://mgba-emu.github.io/gbatek
