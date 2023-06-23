@@ -1,14 +1,18 @@
-TODO: put like a paragraph here explaining stuff
+This is a catalog of the proprietary binary file formats used in the Fossil Fighters ROM.
 
 | File format     | Description                    |
 | --------------- | :----------------------------- |
-| [DTX](DTX)      | Lists of strings               |
-| [DMS](DMS)      | Max ids                        |
 | [DMG](DMG)      | Dialogue                       |
+| [DMS](DMS)      | Max ids                        |
+| [DTX](DTX)      | Lists of strings               |
 | [MAR, MCM](MAR) | A simple archive format        |
 | [MM3](MM3)      | Index files used for 3D models |
+| [MPM](MPM)      | Index files used for images    |
 
-To do:
+### See also
+[Index files](index-files)
+
+# To do
 - 3BA
 - 3BC
 - 3CL
@@ -32,6 +36,5 @@ To do:
 - KPS
 - MAP
 - MMS
-- MPM
 - RLS
 - SHP
