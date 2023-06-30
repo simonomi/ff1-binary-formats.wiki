@@ -32,6 +32,7 @@ This is a catalog of the proprietary binary file formats used in the Fossil Figh
 - DEX
 - DMSK
 - DNC
+- ECS
 - GRD
 - KPS
 - MAP
