@@ -39,11 +39,8 @@ Each string index is 4-byte aligned, and each UTF-8 string is null-terminated. T
 ├───────────────┼─────────────┼─────────────┤                 │
 │ Formatted     │ 200         │ 8           │                 │
 ╰───────────────┼─────────────┼─────────────┴─────────────────╯
-                ╰╴Index       ╰╴Unknown constant
+                ╰╴Index       ╰╴ Constant offset to string
 ```
-
-# Additional notes
-Maybe the unknown constant `0x08` means UTF-8?
 
 # Found
 `msg/*`
