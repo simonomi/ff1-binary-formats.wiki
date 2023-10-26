@@ -39,7 +39,7 @@ Each string index is 4-byte aligned, and each UTF-8 string is null-terminated. T
 ├───────────────┼─────────────┼─────────────┤                 │
 │ Formatted     │ 200         │ 8           │                 │
 ╰───────────────┼─────────────┼─────────────┴─────────────────╯
-                ╰╴Index       ╰╴ Constant offset to string
+                ╰╴Index       ╰╴Constant offset to string
 ```
 
 # Found
