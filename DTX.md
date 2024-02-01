@@ -16,8 +16,7 @@ Source: `text/japanese`
 ### Index
 Each index is simply an offset that points to the beginning of a string.
 ```
-               0x00
-╭───────────────┼─────────────╮
+╭───────────────┬─────────────╮
 │ Raw           │ 63 3D 00 00 │
 ├───────────────┼─────────────┤
 │ Little-endian │ 00003D63    │
