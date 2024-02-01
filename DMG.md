@@ -41,6 +41,7 @@ Each string index is 4-byte aligned, and each UTF-8 string is null-terminated. T
 ╰───────────────┼─────────────┼─────────────┴─────────────────╯
                 ╰╴Index       ╰╴Constant offset to string
 ```
+Source: `msg/msg_0071`
 
 # Found
 `msg/*`
