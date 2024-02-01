@@ -16,8 +16,7 @@ Source: `msg/msg_0071`
 ### Index
 Each index is simply an offset that points to the beginning of a string.
 ```
-               0x00
-╭───────────────┼─────────────╮
+╭───────────────┬─────────────╮
 │ Raw           │ 20 01 00 00 │
 ├───────────────┼─────────────┤
 │ Little-endian │ 00000120    │
