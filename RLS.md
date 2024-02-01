@@ -120,7 +120,7 @@ I have no clue what these are, but there are always either 2 or none. They have 
 | First   | `1638`, `2048`, `2458` |
 | Second  | `2048`, `2867`         |
 
-Note: The second unknown is only `2867` for Goyle.
+The values are usually the same for every fossil a vivosaur has, and the second unknown is only `2867` for Goyle. Every single special vivosaur, jewel, dropping, and special has `2048`/`2048` **except for McJunker's tools, which are `2458`/`2048`**.
 
 ```
 ╭───────────────┬─────────────╮
