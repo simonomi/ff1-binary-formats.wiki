@@ -66,7 +66,7 @@ Source: `etc/kaseki_defs`
 ├───────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
 │ Formatted     │ 0           │ 0           │ 0           │ 0           │
 ╰───────────────┼─────────────┼─────────────┼─────────────┼─────────────╯
-                │             │             │             ╰╴Zero
+                │             │             │             ╰╴Always 0
                 │             │             ╰╴Fossil name (jewels/droppings only)
                 │             ╰╴Unknown (1 for jewels, 2 for droppings, 0 otherwise)
                 ╰╴Unknown (100 for jewels, 0 otherwise)
@@ -82,12 +82,39 @@ Source: `etc/kaseki_defs`
                 ╰╴Time        │             │             ╰╴Unknown (same as Exists, but with a 2)
                               │             ╰╴Unknown (only >0 for special vivosaurs, same as previous)
                               ╰╴Passing score
+
+               0x40
+╭───────────────┼─────────────╮
+│ Raw           │ 44 00 00 00 │
+├───────────────┼─────────────┤
+│ Little-endian │ 00000044    │
+├───────────────┼─────────────┤
+│ Formatted     │ 68          │
+╰───────────────┼─────────────╯
+                ╰╴Always 68
+```
+Source: `etc/kaseki_defs`
+
+Only if `Exists` is true:
+```
+               0x44          0x48
+╭───────────────┼─────────────┼─────────────╮
+│ Raw           │ 00 08 00 00 │ 00 08 00 00 │
+├───────────────┼─────────────┼─────────────┤
+│ Little-endian │ 00000800    │ 00000800    │
+├───────────────┼─────────────┼─────────────┤
+│ Formatted     │ 2,048       │ 2,048       │
+╰───────────────┼─────────────┼─────────────╯
+                ╰╴Unknown     ╰╴Unknown
 ```
 Source: `etc/kaseki_defs`
 
 # Additional notes
 The bytes from `0x00`–`0x07`
+
 `Fossil config` and `Rock config`
+
+last two `Unknown`s
 
 # Found
 `etc/kaseki_defs`
