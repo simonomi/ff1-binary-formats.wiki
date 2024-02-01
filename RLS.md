@@ -134,8 +134,6 @@ Note: The second unknown is only `2867` for Goyle.
 ```
 Source: `etc/kaseki_defs`
 
-# Additional notes
-
 # Found
 `etc/kaseki_defs`
 
