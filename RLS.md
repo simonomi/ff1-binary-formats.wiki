@@ -27,8 +27,7 @@ Source: `etc/kaseki_defs`
 ### Index
 Each index is simply an offset that points to the beginning of a fossil.
 ```
-               0x00
-╭───────────────┼─────────────╮
+╭───────────────┬─────────────╮
 │ Raw           │ 7C 26 00 00 │
 ├───────────────┼─────────────┤
 │ Little-endian │ 0000267C    │
@@ -40,6 +39,14 @@ Each index is simply an offset that points to the beginning of a fossil.
 Source: `etc/kaseki_defs`
 
 ### Fossil
+The bytes from `0x00`–`0x05` are each a boolean value (either `0` or `1`) indicating some property of the fossil.
+
+`Fossil image` and `Rock image` each point to an image at `image/kaseki_*`. Each index has multiple images associated with it (normal, red, destroyed/green, etc)
+
+`Fossil config` and `Rock config` appear to be bitmasks using the lower 17 and 16 bits respectively. It is unknown what they actually control.
+
+`Fossil name` is an index into `text/japanese`.
+
 ```
                0x00   0x01   0x02    0x03    0x04    0x05   0x06           0x08          0x0C
 ╭───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼──────────────┼─────────────┼─────────────╮
@@ -89,42 +96,37 @@ Source: `etc/kaseki_defs`
 ├───────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
 │ Formatted     │ 90          │ 50          │ 0           │ 2           │
 ╰───────────────┼─────────────┼─────────────┼─────────────┼─────────────╯
-                ╰╴Time        │             │             ╰╴Unknown (same as Exists, but with a 2)
+                ╰╴Time        │             │             ╰╴Number of unknowns (0 or 2)
                               │             ╰╴Unknown (only >0 for special vivosaurs, same as previous)
                               ╰╴Passing score
 
-               0x40
-╭───────────────┼─────────────╮
-│ Raw           │ 44 00 00 00 │
-├───────────────┼─────────────┤
-│ Little-endian │ 00000044    │
-├───────────────┼─────────────┤
-│ Formatted     │ 68          │
-╰───────────────┼─────────────╯
-                ╰╴Always 68
+               0x40          0x44
+╭───────────────┼─────────────┼─────────────╮
+│ Raw           │ 44 00 00 00 │             │
+├───────────────┼─────────────┤             │
+│ Little-endian │ 00000044    │ Unknowns... │
+├───────────────┼─────────────┤             │
+│ Formatted     │ 68          │             │
+╰───────────────┼─────────────┼─────────────╯
+                ╰╴Constant offset to unknowns
 ```
 Source: `etc/kaseki_defs`
 
-Only if `Exists` is true:
+### Unknowns
+I have no clue what these are, but theres always either 2 or none.
 ```
-               0x44          0x48
-╭───────────────┼─────────────┼─────────────╮
-│ Raw           │ 00 08 00 00 │ 00 08 00 00 │
-├───────────────┼─────────────┼─────────────┤
-│ Little-endian │ 00000800    │ 00000800    │
-├───────────────┼─────────────┼─────────────┤
-│ Formatted     │ 2,048       │ 2,048       │
-╰───────────────┼─────────────┼─────────────╯
-                ╰╴Unknown     ╰╴Unknown
+╭───────────────┬─────────────╮
+│ Raw           │ 00 08 00 00 │
+├───────────────┼─────────────┤
+│ Little-endian │ 00000800    │
+├───────────────┼─────────────┤
+│ Formatted     │ 2,048       │
+╰───────────────┼─────────────╯
+                ╰╴Unknown
 ```
 Source: `etc/kaseki_defs`
 
 # Additional notes
-The bytes from `0x00`–`0x05` are each a boolean value (either `0` or `1`) indicating some property of the fossil.
-
-`Fossil config` and `Rock config`
-
-last two `Unknown`s
 
 # Found
 `etc/kaseki_defs`
