@@ -1,4 +1,14 @@
-RLS is only used in one place to store a list of every fossil in the game.
+RLS is only used in `etc/kaseki_defs` to store a list of every fossil in the game. Interestingly, `kaseki_defs` lists 999 fossils, but many of them are blank (all 0s). Fossils are accessed by their index, so the first fossil (T-Rex Head) is listed at index 1 instead of index 0.
+
+| Indexes | Fossil type       |
+| ------- | ----------------- |
+| 1–400   | Normal vivosaurs  |
+| 401–464 | Special vivosaurs |
+| 501–530 | Jewels            |
+| 601–630 | Droppings         |
+| 701–729 | Specials          |
+
+For vivosaurs, the fossils are listed head, body, arms, legs, thus each vivosaur takes up 4 indexes. Special vivosaurs are the same, but they only have 'head' fossils. They still take up 4 indexes, but 3 of them are blank. Jewels and droppings each take up 3 indexes per type, each of which has a different rock image (1, 17, 18). Finally, "specials" are miscellaneous items the player cleans throughout the game, such as Keymonite, dentures, level-up cleanings, etc.
 
 ```
                0x00          0x04          0x08          0x0C
@@ -31,15 +41,15 @@ Source: `etc/kaseki_defs`
 
 ### Fossil
 ```
-               0x00   0x01   0x02    0x03    0x04    0x05   0x06    0x07    0x08          0x0C
-╭───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼───────┼───────┼─────────────┼─────────────╮
-│ Raw           │ 01   │ 01   │ 00    │ 00    │ 00    │ 01   │ 00    │ 00    │ 02 00 00 00 │ 12 00 00 00 │
-├───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼───────┼───────┼─────────────┼─────────────┤
-│ Little-endian │ 01   │ 01   │ 00    │ 00    │ 00    │ 01   │ 00    │ 00    │ 00000002    │ 00000012    │
-├───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼───────┼───────┼─────────────┼─────────────┤
-│ Formatted     │ true │ true │ false │ false │ false │ true │ false │ false │ 2           │ 18          │
-╰───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼───────┼───────┼─────────────┼─────────────╯
-                │      │      │       │       │       │      ╰╴False ╰╴False ╰╴Fossil image╰╴Rock image  
+               0x00   0x01   0x02    0x03    0x04    0x05   0x06           0x08          0x0C
+╭───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼──────────────┼─────────────┼─────────────╮
+│ Raw           │ 01   │ 01   │ 00    │ 00    │ 00    │ 01   │ 00 00        │ 02 00 00 00 │ 12 00 00 00 │
+├───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼──────────────┼─────────────┼─────────────┤
+│ Little-endian │ 01   │ 01   │ 00    │ 00    │ 00    │ 01   │ 0000         │ 00000002    │ 00000012    │
+├───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼──────────────┼─────────────┼─────────────┤
+│ Formatted     │ true │ true │ false │ false │ false │ true │ 0            │ 2           │ 18          │
+╰───────────────┼──────┼──────┼───────┼───────┼───────┼──────┼──────────────┼─────────────┼─────────────╯
+                │      │      │       │       │       │      ╰╴Padding      ╰╴Fossil image╰╴Rock image  
                 │      │      │       │       │       ╰╴Unknown (only 0 for droppings and some specials)
                 │      │      │       │       ╰╴Unknown (only >0 for special vivosaurs)
                 │      │      │       ╰╴Destroyable
@@ -110,7 +120,7 @@ Only if `Exists` is true:
 Source: `etc/kaseki_defs`
 
 # Additional notes
-The bytes from `0x00`–`0x07`
+The bytes from `0x00`–`0x05` are each a boolean value (either `0` or `1`) indicating some property of the fossil.
 
 `Fossil config` and `Rock config`
 
