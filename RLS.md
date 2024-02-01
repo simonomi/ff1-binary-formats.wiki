@@ -113,7 +113,15 @@ The bytes from `0x00`–`0x05` are each a boolean value (either `0` or `1`) indi
 Source: `etc/kaseki_defs`
 
 ### Unknowns
-I have no clue what these are, but theres always either 2 or none.
+I have no clue what these are, but there are always either 2 or none. They have a very limited set of values:
+
+| Unknown | Possible values        |
+| ------- | ---------------------- |
+| First   | `1638`, `2048`, `2458` |
+| Second  | `2048`, `2867`         |
+
+Note: The second unknown is only `2867` for Goyle.
+
 ```
 ╭───────────────┬─────────────╮
 │ Raw           │ 00 08 00 00 │
