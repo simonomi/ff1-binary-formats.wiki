@@ -1,4 +1,4 @@
-DEX files are used to store cutscenes/scripted events. At a high level, a DEX file is simply a nested list of [command](#Command)s.
+DEX files are used to store cutscenes/scripted events. At a high level, a DEX file is simply a nested list of [command](#Command)s, each executed one after the other.
 ```
                0x00          0x04          0x08          0xC
 ╭───────────────┼─────────────┼─────────────┼─────────────┼────────────┬───────────╮
