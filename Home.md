@@ -8,6 +8,7 @@ This is a catalog of the proprietary binary file formats used in the Fossil Figh
 | [MAR, MCM](MAR) | A simple archive format        |
 | [MM3](MM3)      | Index files used for 3D models |
 | [MPM](MPM)      | Index files used for images    |
+| [RLS](RLS)      | List of fossils                |
 
 ### See also
 [Index files](index-files)
@@ -37,7 +38,6 @@ This is a catalog of the proprietary binary file formats used in the Fossil Figh
 - KPS
 - MAP
 - MMS
-- RLS
 - SHP
 
 # Related resources
