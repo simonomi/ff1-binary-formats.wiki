@@ -1,3 +1,4 @@
+DEX files are used to store cutscenes/scripted events. At a high level, a DEX file is simply a nested list of [command](#Command)s.
 ```
                0x00          0x04          0x08          0xC
 ╭───────────────┼─────────────┼─────────────┼─────────────┼────────────┬───────────╮
@@ -25,6 +26,7 @@ Source: `episode/e0047`
 Source: `episode/e0047`
 
 ### Scene
+Each scene is a list of commands. I'm not sure what role scenes serve, but they at least serve to break the list of commands into chunks.
 ```
                0x00          0x04          0x8
 ╭───────────────┼─────────────┼─────────────┼────────────┬─────────────╮
@@ -53,6 +55,7 @@ Source: `episode/e0047`
 Source: `episode/e0047`
 
 ### Command
+There are many different types of commands, but they're all stored in the same way. A type of command always has the same number of arguments.
 ```
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼──────────────╮
@@ -82,3 +85,6 @@ Source: `episode/e0047`
 
 # Found
 `episode/e*`
+
+# Resources
+list of command types
