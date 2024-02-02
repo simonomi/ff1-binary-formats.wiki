@@ -18,7 +18,7 @@ Unknown arguments are listed as `_`.
 | 56   | delay              | `frame count`                                                           |
 | 58   | clean              | `_`, `fossil`                                                           |
 | 59   | clean              | `_`, `fossil`                                                           |
-| 61   | angle camera       | `fov`, `x rotation`, `y rotation`, `targetdistance`, `frame count`, `_` |
+| 61   | angle camera       | `fov`, `x rotation`, `y rotation`, `target distance`, `frame count`, `_` |
 | 117  | start music        | `id`                                                                    |
 | 124  | fade music         | `frame count`                                                           |
 | 125  | play sound         | `id`                                                                    |
