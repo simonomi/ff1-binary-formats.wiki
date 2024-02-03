@@ -55,7 +55,7 @@ Source: `episode/e0047`
 Source: `episode/e0047`
 
 ### Command
-There are many different types of commands, but they're all stored in the same way. A type of command always has the same number of arguments.
+There are many different [types](DEX-Command-Types) of commands, but they're all stored in the same way. A type of command always has the same number of arguments.
 ```
                0x00          0x04          0x08          0x0C
 ╭───────────────┼─────────────┼─────────────┼─────────────┼──────────────╮
@@ -85,6 +85,3 @@ Source: `episode/e0047`
 
 # Found
 `episode/e*`
-
-# Resources
-list of command types
