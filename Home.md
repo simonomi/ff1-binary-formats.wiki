@@ -3,6 +3,7 @@ This is a catalog of the proprietary binary file formats used in the Fossil Figh
 | File format          | Description                    |
 | -------------------- | :----------------------------- |
 | [DEX](DEX)           | Cutscene data                  |
+| [DEP](DEP)           | Cutscene data                  |
 | [DMG](DMG)           | Dialogue                       |
 | [DMS](DMS)           | Max ids                        |
 | [DTX](DTX)           | Lists of strings               |
@@ -30,7 +31,6 @@ This is a catalog of the proprietary binary file formats used in the Fossil Figh
 - DBT
 - DBTL
 - DCL
-- DEP
 - DMSK
 - DNC
 - ECS
