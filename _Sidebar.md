@@ -1,5 +1,6 @@
 ### [Home](.)
 > [Index files](Index-files)
+### [DEP](DEP)
 ### [DEX](DEX)
 > [Command Types](DEX-Command-Types)
 ### [DMG](DMG)
